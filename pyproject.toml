@@ -1,0 +1,39 @@
+[tool.poetry]
+name = "firstline-ai"
+version = "0.1.0"
+description = "FirstLine AI customer assistant with LangGraph"
+authors = ["FirstLineAI Hackathon Team"]
+readme = "README.md"
+packages = [{ include = "firstline_ai", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.14"
+langgraph = "*"
+langchain-core = "*"
+langchain-community = "*"
+langchain-openai = "*"
+openai = "*"
+gradio = "*"
+pandas = "*"
+numpy = "*"
+python-dotenv = "^1.1.1"
+networkx = "^3.5"
+matplotlib = "^3.10.5"
+faster-whisper = "^1.2.0"
+groq = "^0.31.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "*"
+black = "*"
+ruff = "*"
+mypy = "*"
+pre-commit = "*"
+
+[tool.poetry.scripts]
+firstline-ai = "firstline_ai.orchestrator:cli_entry"
+
+[[tool.poetry.source]]
+name = "company"
+url = "https://artifactory.nordstrom.com/artifactory/api/pypi/pypi/simple"
+priority = "primary"
+
